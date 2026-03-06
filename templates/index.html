@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Dashboard</h2>
+            <div>
+                <a href="{{ url_for('export_bookings') }}" class="btn btn-outline-secondary me-2 fw-semibold shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download me-1 mb-1" viewBox="0 0 16 16">
+                        <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                        <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                    </svg>
+                    Download Report
+                </a>
+                <a href="{{ url_for('book_room') }}" class="btn btn-primary fw-semibold shadow-sm">Book a Room</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ANALYTICS CARDS -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3 mb-md-0">
+        <div class="card bg-primary text-white shadow p-3 border-0 h-100 rounded-4">
+            <div class="card-body">
+                <h6 class="text-uppercase fw-semibold mb-2" style="letter-spacing: 0.5px; opacity: 0.8;">Total Bookings</h6>
+                <h2 class="display-5 fw-bold mb-0">{{ total_bookings }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3 mb-md-0">
+        <div class="card bg-info text-white shadow p-3 border-0 h-100 rounded-4">
+            <div class="card-body">
+                <h6 class="text-uppercase fw-semibold mb-2" style="letter-spacing: 0.5px; opacity: 0.8;">Total Rooms</h6>
+                <h2 class="display-5 fw-bold mb-0">{{ total_rooms }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3 mb-md-0">
+        <div class="card bg-success text-white shadow p-3 border-0 h-100 rounded-4">
+            <div class="card-body">
+                <h6 class="text-uppercase fw-semibold mb-2" style="letter-spacing: 0.5px; opacity: 0.8;">Available Today</h6>
+                <h2 class="display-5 fw-bold mb-0">{{ available_rooms }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3 mb-md-0">
+        <div class="card bg-warning text-dark shadow p-3 border-0 h-100 rounded-4">
+            <div class="card-body">
+                <h6 class="text-uppercase fw-semibold mb-2" style="letter-spacing: 0.5px; opacity: 0.8;">Most Used Room</h6>
+                <h2 class="h3 fw-bold mb-0 mt-3">{{ most_used_room }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12 mb-3">
+        <h5 class="text-muted fw-semibold">Current Availability</h5>
+    </div>
+    {% for rs in room_status %}
+    <div class="col-md-4 mb-3 mb-md-0">
+        <div class="card shadow-sm h-100 border-0 {% if rs.status == 'Available' %}border-bottom border-success border-4{% else %}border-bottom border-danger border-4{% endif %}">
+            <div class="card-body text-center py-4">
+                <h5 class="card-title fw-bold text-dark mb-3">{{ rs.name }}</h5>
+                {% if rs.status == 'Available' %}
+                <span class="badge bg-success rounded-pill px-4 py-2 fs-6 shadow-sm">Available</span>
+                {% else %}
+                <span class="badge bg-danger rounded-pill px-4 py-2 fs-6 shadow-sm">Booked</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- CALENDAR TIMELINE -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+            <div class="card-header bg-white py-3 border-bottom d-flex align-items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-calendar3 text-primary me-2" viewBox="0 0 16 16">
+                    <path d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zM1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857V3.857z"/>
+                    <path d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                </svg>
+                <h5 class="mb-0 fw-bold">Today's Timeline</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered mb-0 text-center align-middle" style="min-width: 900px;">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="text-start text-uppercase text-secondary small py-3" style="width: 15%; padding-left: 1.5rem;">Room</th>
+                                {% for slot in timeline_slots %}
+                                <th class="text-uppercase text-secondary small py-3" style="width: 9.4%;">{{ slot }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for room in rooms %}
+                            <tr>
+                                <td class="text-start fw-bold" style="padding-left: 1.5rem;">{{ room }}</td>
+                                {% for slot in timeline_slots %}
+                                    {% if timeline_data[room][slot] %}
+                                    <td class="bg-danger bg-opacity-10 border-danger border-opacity-25" style="border-left: 4px solid #dc3545; padding: 0.5rem;">
+                                        <div class="small fw-bold text-danger text-truncate" title="{{ timeline_data[room][slot].user }}">{{ timeline_data[room][slot].user }}</div>
+                                        <div class="small text-danger opacity-75" style="font-size: 0.7rem;">{{ timeline_data[room][slot].time }}</div>
+                                    </td>
+                                    {% else %}
+                                    <td class="bg-white" style="padding: 0.5rem;">
+                                        <span class="small text-success fw-semibold opacity-75">Available</span>
+                                    </td>
+                                    {% endif %}
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Upcoming Bookings</h5>
+            </div>
+            <div class="card-body">
+                {% if bookings %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Room</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Booked By</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings %}
+                            <tr>
+                                <td><span class="badge bg-primary rounded-pill px-3 py-2">{{ booking.room }}</span></td>
+                                <td>{{ booking.date }}</td>
+                                <td>{{ booking.time }}</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-secondary text-white rounded-circle d-flex justify-content-center align-items-center me-2" style="width: 30px; height: 30px;">
+                                            {{ booking.user.0 | upper }}
+                                        </div>
+                                        {{ booking.user }}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <p class="text-muted mb-3">No bookings currently. Be the first to book a room!</p>
+                    <a href="{{ url_for('book_room') }}" class="btn btn-outline-primary">Book Now</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
